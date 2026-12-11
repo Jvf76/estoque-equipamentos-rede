@@ -1,0 +1,32 @@
+@model IReadOnlyList<Categoria>
+@{ ViewData["Title"] = "Categorias"; }
+<div class="titulo">
+    <div><h1>Categorias</h1><p>Defina o estoque mínimo de cada categoria.</p></div>
+    <a class="botao" asp-action="Criar">Cadastrar categoria</a>
+</div>
+@if (Model.Count == 0)
+{
+    <section class="vazio">
+        <h2>Nenhuma categoria cadastrada</h2>
+        <p>Cadastre a primeira categoria para começar a organizar os equipamentos.</p>
+    </section>
+}
+else
+{
+    <div class="tabela"><table>
+        <thead><tr><th scope="col">ID</th><th scope="col">Nome</th><th scope="col">Descrição</th><th scope="col">Estoque mínimo</th><th scope="col">Ações</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Nome</td>
+                <td>@item.Descricao</td>
+                <td>@item.EstoqueMinimo</td>
+                <td class="acoes"><a asp-action="Editar" asp-route-id="@item.Id">Editar</a>
+                    <a asp-action="Excluir" asp-route-id="@item.Id">Excluir</a></td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+}

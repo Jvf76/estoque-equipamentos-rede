@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:5080/api/equipamentos
+@categoriaId = 1
+@equipamentoId = 1
+
+### Criar após cadastrar a categoria pela interface
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "nome": "Archer C6",
+  "fabricante": "TP-Link",
+  "quantidade": 8,
+  "categoriaId": {{categoriaId}}
+}
+
+### Listar
+GET {{baseUrl}}
+
+### Consultar pelo ID que o POST retornou
+GET {{baseUrl}}/{{equipamentoId}}
+
+### Atualizar o saldo
+PUT {{baseUrl}}/{{equipamentoId}}
+Content-Type: application/json
+
+{
+  "nome": "Archer C6",
+  "fabricante": "TP-Link",
+  "quantidade": 2,
+  "categoriaId": {{categoriaId}}
+}
+
+### Excluir
+DELETE {{baseUrl}}/{{equipamentoId}}

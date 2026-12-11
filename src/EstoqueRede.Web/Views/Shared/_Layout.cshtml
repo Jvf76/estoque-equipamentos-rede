@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Estoque de rede</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header><nav aria-label="Navegação principal">
+        <a class="marca" asp-controller="Equipamentos" asp-action="Index">Estoque de rede</a>
+        <a asp-controller="Equipamentos" asp-action="Index">Equipamentos</a>
+        <a asp-controller="Categorias" asp-action="Index">Categorias</a>
+    </nav></header>
+    <main>@RenderBody()</main>
+</body>
+</html>
